@@ -1,159 +1,305 @@
-/* === GENERAL === */
+/* === Design tokens === */
+:root {
+    color-scheme: light;
+    --color-ink: #17243a;
+    --color-muted: #59677b;
+    --color-primary: #235d82;
+    --color-primary-dark: #194663;
+    --color-accent: #d78a42;
+    --color-page: #f2f5f9;
+    --color-surface: #ffffff;
+    --color-border: #dce4ec;
+    --color-soft: #f5f8fb;
+    --shadow-card: 0 18px 48px rgba(27, 47, 70, 0.09);
+}
 
+/* === Base === */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-/* === css variables === */
-:root {
-    --header-bg-color: #4a7799;
-    --textarea-bg-color: rgb(250, 246, 246);
-    --body-bg-color: rgb(210, 214, 210);
-    --nav-link-color: #bbb;
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
 }
 
-/* === body style === */
 body {
-    background: var(--body-bg-color);
-    margin: auto;
-    line-height: 1.75;
-    font-weight: 900;
-    word-spacing: 1.5px;
-    font-family: 'Lato',sans-serif;
-    font-weight: 300;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 85% 5%, rgba(35, 93, 130, 0.07), transparent 34rem),
+        var(--color-page);
+    color: var(--color-ink);
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
 }
 
-/* === header style === */
+a {
+    color: inherit;
+}
+
+/* === Header and navigation === */
 header {
-    background: var(--header-bg-color);
+    background: linear-gradient(115deg, #172b43, #214f70);
+    box-shadow: 0 5px 22px rgba(18, 38, 59, 0.16);
 }
-/* === title and subtitle style === */
-h1,
-h2 {
-    margin: 20px;
-    font-weight: 300;
-    font-family: Nunito;
-}
-
-/* === header menu style === */
 
 .menu-container {
-    width: 90%;
+    width: min(100% - 3rem, 1120px);
+    min-height: 82px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    color: rgb(221, 215, 215);
-    padding: 25px;
+    gap: 1.5rem;
+}
+
+.brand-name {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
 }
 
 .nav-lists {
     display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-list {
     list-style: none;
-    margin: 0 5px;
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.6rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.96rem;
+    font-weight: 500;
     text-decoration: none;
-    font-size: 22px;
-    padding: 0 5px;
-    color: var(--nav-link-color);
-    font-weight: 400;
+    transition: color 160ms ease, background-color 160ms ease;
 }
 
-.brand-name {
-    font-size: 28px;
-    font-weight: bolder;
-}
-/* === paragraph text style === */
-p {
-    font-size: 22px;
-    font-weight: 300;
+.nav-link:hover,
+.nav-link:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
 
-/* === main style === */
+.brand-name:hover,
+.brand-name:focus-visible {
+    background: transparent;
+}
+
+/* === Page content === */
 main {
-    width: 90%;
-    margin: auto;
+    width: min(100% - 3rem, 960px);
+    margin: 0 auto;
+    padding: 2.75rem 0 4rem;
 }
-
-/* === container div inside main style === */
 
 .container {
-    background: rgb(210, 214, 210);
-    padding: 20px;
-    margin: auto;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+    overflow-wrap: anywhere;
+    background: var(--color-surface);
+    border: 1px solid rgba(220, 228, 236, 0.85);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
 }
 
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem;
+    color: var(--color-ink);
+    font-family: "Nunito", sans-serif;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+h2 {
+    margin-top: 2.5rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0 0 1rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* === Technology list === */
 .tech-lists {
-    margin: 10px auto;
-    text-align: left;
-    font-size: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
 }
+
 .tech {
+    padding: 0.8rem 1rem;
     list-style: none;
-}
-/* === button style === */
-.btn {
-    width: 150px;
-    height: 50px;
-    background: var(--header-bg-color);
-    color: var(--nav-link-color);
-    font-size: 20px;
-    margin: 5px;
-    border: 1px solid var(--header-bg-color);
-    font-family: Lato;
-    cursor: pointer;
+    background: var(--color-soft);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0.5rem;
+    color: var(--color-ink);
+    font-size: 0.98rem;
 }
 
-.btn:focus {
-    outline: 2px solid #2a70a5;
-    cursor: pointer;
+/* === Diary form and notes === */
+.diary-form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
 }
-/* === textarea style === */
+
+.form-group {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.form-group input[type="text"],
 textarea {
-    width: 65%;
-    margin: auto;
-    padding: 10px 15px;
-    outline: 2px solid rgba(207, 203, 203, 0.25);
-    border: none;
-    font-size: 18px;
-    font-family: Lato;
-    font-weight: 300;
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    outline: none;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
+textarea {
+    min-height: 14rem;
+    resize: vertical;
+}
+
+.form-group input[type="text"]::placeholder,
+textarea::placeholder {
+    color: #8793a3;
+}
+
+.form-group input[type="text"]:focus,
 textarea:focus {
-    border: none;
-    outline: 2px solid rgba(74, 119, 153, 0.45);
-    background: var(--textarea-bg-color);
-    font-size: 18px;
-    caret-color: var(--header-bg-color);
-    font-family: Lato;
-    font-weight: 300;
-
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(35, 93, 130, 0.13);
 }
 
-/* === responsiveness === */
-@media (max-width:600px) {
+.btn {
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: var(--color-primary);
+    box-shadow: 0 5px 12px rgba(35, 93, 130, 0.18);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
 
+.btn:hover {
+    background: var(--color-primary-dark);
+    box-shadow: 0 7px 16px rgba(35, 93, 130, 0.24);
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(35, 93, 130, 0.35);
+    outline-offset: 3px;
+}
+
+.note {
+    margin-top: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+}
+
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+::selection {
+    background: rgba(35, 93, 130, 0.2);
+}
+
+/* === Responsive layout === */
+@media (max-width: 640px) {
     .menu-container {
+        width: min(100% - 2rem, 1120px);
+        min-height: auto;
         flex-direction: column;
-        justify-content: space-between;
-    }
-    h1{
-        font-size: 22px;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 1rem 0;
     }
 
     .nav-lists {
-        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.2rem;
     }
 
-    textarea {
-        width: 100%;
+    .nav-link {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.9rem;
     }
 
+    main {
+        width: min(100% - 2rem, 960px);
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .container {
+        border-radius: 1rem;
+    }
+
+    h2 {
+        margin-top: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }

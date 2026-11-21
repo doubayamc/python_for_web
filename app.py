@@ -1,10 +1,37 @@
 # let's import the flask
 from flask import Flask, render_template, request, redirect, url_for
 import os # importing operating system module
+import pymongo
+from bson.objectid import ObjectId
 
 app = Flask(__name__)
+
+#Connect to MongoDB
+MONGO_URI = 'mongodb+srv://tidianedoubayacamara_db_user:XAk5fbQk3FdHPJVJ@30daysofpython.8whblrh.mongodb.net/base_doubaya?retryWrites=true&w=majority'
+client = pymongo.MongoClient(MONGO_URI)
+db = client.base_doubaya
+collection = db.posts
+
 # to stop caching static file
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
+
+# Route to display all posts
+@app.route('/post', methods=['GET'])
+def post():
+    notes = list(collection.find().sort("_id", -1))  # Sort by _id in descending order
+    for note in notes:
+        note['_id'] = str(note['_id'])
+    return render_template('post.html', notes=notes, title='My Diary')
+
+# Route to add a new note
+@app.route('/add_note', methods=['POST'])
+def add_note():
+    content = request.form.get('content')
+    day = request.form.get('day')
+
+    if content:
+        collection.insert_one({'content': content, 'day': day})
+    return redirect(url_for('post'))
 
 
 
@@ -23,15 +50,6 @@ def about():
 def result():
     return render_template('result.html')
 
-@app.route('/post', methods= ['GET','POST'])
-def post():
-    name = 'Text Analyzer'
-    if request.method == 'GET':
-         return render_template('post.html', name = name, title = name)
-    if request.method =='POST':
-        content = request.form['content']
-        print(content)
-        return redirect(url_for('result'))
 
 if __name__ == '__main__':
     # for deployment

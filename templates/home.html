@@ -2,16 +2,23 @@
 <div class="container">
   <h1>Welcome to {{name}}</h1>
   <p>
-    This application clean texts and analyse the number of word, characters and
-    most frequent words in the text. Check it out by click text analyzer at the
-    menu. You need the following technologies to build this web application:
+    This application is the result of my learning journey in web development. It is built using Flask, a lightweight web framework for Python, and demonstrates the use of templates, routing, and dynamic content rendering.In 30 days, I have learned the basics of Flask and how to create a simple web application. This project serves as a portfolio piece to showcase my skills and understanding of web development concepts.
   </p>
-  <ul class="tech-lists">
-    {% for tech in techs %}
-    <li class="tech">{{tech}}</li>
-
-    {% endfor %}
-  </ul>
+  <div class="tech-section">
+    <h2>Technologies Used</h2>
+    <ul class="tech-lists">
+      {% for tech in techs %}
+      <li class="tech">{{tech}}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="about-section">
+    <h2>Ready to learn more about my background?</h2>
+    <p>
+      I've provided commentary on every single step of this challenge. Click the button below to learn more about me and my journey in this challenge.
+      <a href="{{ url_for('post') }}" class="btn">Learn More</a>
+    </p>
+  </div>
 </div>
 
 {% endblock %}

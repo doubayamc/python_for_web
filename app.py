@@ -1,5 +1,5 @@
 # let's import the flask
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 import os # importing operating system module
 import pymongo
 from bson.objectid import ObjectId
@@ -31,6 +31,45 @@ def add_note():
 
     if content:
         collection.insert_one({'content': content, 'day': day})
+    return redirect(url_for('post'))
+
+@app.route('/edit_note/<note_id>', methods=['GET', 'POST'])
+def edit_note(note_id):
+    if not ObjectId.is_valid(note_id):
+        abort(404)
+
+    note = collection.find_one({'_id': ObjectId(note_id)})
+    if not note:
+        abort(404)
+
+    if request.method == 'POST':
+        content = request.form.get('content')
+        day = request.form.get('day')
+
+        if content:
+            collection.update_one(
+                {'_id': ObjectId(note_id)},
+                {'$set': {'content': content, 'day': day}}
+            )
+        return redirect(url_for('post'))
+
+    notes = list(collection.find().sort("_id", -1))
+    for item in notes:
+        item['_id'] = str(item['_id'])
+    note['_id'] = str(note['_id'])
+    return render_template(
+        'post.html',
+        notes=notes,
+        editing_note=note,
+        title='Edit Note'
+    )
+
+@app.route('/delete_note/<note_id>', methods=['POST'])
+def delete_note(note_id):
+    if not ObjectId.is_valid(note_id):
+        abort(404)
+
+    collection.delete_one({'_id': ObjectId(note_id)})
     return redirect(url_for('post'))
 
 

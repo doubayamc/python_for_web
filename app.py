@@ -53,14 +53,10 @@ def edit_note(note_id):
             )
         return redirect(url_for('post'))
 
-    notes = list(collection.find().sort("_id", -1))
-    for item in notes:
-        item['_id'] = str(item['_id'])
     note['_id'] = str(note['_id'])
     return render_template(
-        'post.html',
-        notes=notes,
-        editing_note=note,
+        'edit.html',
+        note=note,
         title='Edit Note'
     )
 
